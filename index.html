@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Trabajo 2026 - El Market Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Outfit, Arial, sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.S {
+  width: 100%;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+}
+
+.S.on { display: block; }
+
+/* HERO */
+.H {
+  background: #B52B2B;
+  color: #fff;
+  min-height: calc(100vh - 56px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.H.on { display: flex; }
+
+.H .badge {
+  background: rgba(255,255,255,0.15);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.H h1 {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 64px;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin: 0 0 4px 0;
+}
+
+.H .ylw { color: #F2C744; }
+
+.H .sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  max-width: 500px;
+  margin-top: 14px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* CONTENT */
+.C {
+  background: #FDF6E3;
+  padding: 32px 44px 40px;
+  min-height: calc(100vh - 56px);
+}
+
+.C .bar { width: 60px; height: 3px; background: #B52B2B; margin-bottom: 16px; border-radius: 2px; }
+.C .lab { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: #B52B2B; margin-bottom: 4px; }
+.C .tit { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 32px; color: #2A1A1A; letter-spacing: 2px; margin-bottom: 4px; }
+.C .dsc { font-size: 12px; color: #aaa; margin-bottom: 20px; }
+
+/* CARD */
+.crd {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* FLEX ROWS */
+.r2 { display: flex; gap: 14px; }
+.r2 > * { flex: 1; }
+.r3 { display: flex; gap: 14px; }
+.r3 > * { flex: 1; }
+
+/* RESULT */
+.rc { display: flex; gap: 12px; }
+.rn {
+  width: 38px; height: 38px; border-radius: 8px;
+  background: #B52B2B; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', Impact, sans-serif; font-size: 16px;
+  flex-shrink: 0;
+}
+.rn.g { background: #198754; }
+.rn.t { background: #0891B2; }
+.rn.o { background: #E67E22; }
+.rc h4 { font-size: 13px; font-weight: 700; color: #2A1A1A; margin: 0 0 3px 0; }
+.rc p { font-size: 12px; line-height: 1.55; color: #888; margin: 0; }
+.rc b { color: #B52B2B; }
+.rc em { color: #198754; font-weight: 700; font-style: normal; }
+
+/* STAT */
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.sb {
+  flex: 1; min-width: 90px;
+  background: #fff; border-radius: 8px;
+  padding: 14px 8px; text-align: center;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  border-top: 3px solid #B52B2B;
+}
+.sb .v { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 28px; color: #2A1A1A; }
+.sb .v.gr { color: #198754; }
+.sb .v.go { color: #C9952B; }
+.sb .l { font-size: 8px; color: #aaa; margin-top: 3px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+
+/* AHORRO */
+.arow { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f0ece0; font-size: 12px; }
+.arow span:first-child { color: #aaa; }
+.arow span:last-child { font-weight: 700; color: #2A1A1A; }
+
+.mega { margin-top: 12px; padding: 16px; border-radius: 8px; text-align: center; }
+.mega.green { background: #e8f5e9; }
+.mega.red { background: #fce4ec; }
+.mega .big { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 36px; }
+.mega.green .big { color: #198754; }
+.mega.red .big { color: #B52B2B; }
+.mega .ml { font-size: 9px; letter-spacing: 2px; color: #aaa; margin-top: 3px; text-transform: uppercase; }
+
+.dv { height: 1px; background: linear-gradient(90deg, transparent, #B52B2B, #F2C744, transparent); margin: 18px 0; }
+
+/* TABLE */
+.tb { width: 100%; border-collapse: collapse; font-size: 11px; }
+.tb thead th { background: #B52B2B; color: #fff; padding: 7px; font-size: 9px; letter-spacing: 1px; }
+.tb td { padding: 6px 7px; text-align: center; border-bottom: 1px solid #f0ece0; color: #888; }
+
+/* BARS */
+.bch { display: flex; align-items: flex-end; height: 100px; gap: 3px; border-bottom: 1px solid #eee; margin-bottom: 4px; }
+.bw { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; justify-content: flex-end; }
+.bi { width: 100%; max-width: 22px; border-radius: 3px 3px 0 0; background: #B52B2B; }
+.bi.a { background: #F2C744; }
+.bt { font-size: 7px; color: #aaa; }
+
+/* 2COL */
+.tc { display: flex; gap: 14px; }
+.tc > * { flex: 1; }
+
+.ctit { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 14px; letter-spacing: 1px; color: #2A1A1A; margin-bottom: 6px; }
+.gbox { background: #fff8e1; border-left: 3px solid #F2C744; padding: 8px 10px; font-size: 11px; color: #aaa; font-style: italic; margin-bottom: 10px; border-radius: 0 6px 6px 0; line-height: 1.5; }
+.al { list-style: none; margin: 0; padding: 0; }
+.al li { display: flex; gap: 8px; padding: 5px 0; font-size: 11.5px; color: #888; line-height: 1.5; }
+.ai { width: 20px; height: 20px; border-radius: 4px; background: #B52B2B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; flex-shrink: 0; }
+.ai.tl { background: #0891B2; }
+.ai.gn { background: #198754; }
+.al li b { color: #B52B2B; }
+
+/* TAGS */
+.tg { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 10px; font-weight: 700; margin: 1px; }
+.tg.r { background: #fce4ec; color: #B52B2B; }
+.tg.tl { background: #e0f7fa; color: #0891B2; }
+.tg.or { background: #fff3e0; color: #E67E22; }
+
+.mt { font-size: 8px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+.mt.go { background: #fff8e1; color: #C9952B; }
+.mt.tl { background: #e0f7fa; color: #0891B2; }
+
+/* EXP */
+.eh3 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 14px; letter-spacing: 1px; margin-bottom: 8px; color: #2A1A1A; }
+.ep { font-size: 12px; color: #888; margin-bottom: 6px; line-height: 1.5; }
+.elbl { font-weight: 700; font-size: 11px; color: #B52B2B; margin-bottom: 4px; }
+.eul { list-style: none; margin: 0; padding: 0; }
+.eul li { padding: 3px 0 3px 10px; position: relative; font-size: 11px; color: #888; line-height: 1.5; }
+.eul li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; background: #B52B2B; border-radius: 1px; }
+
+/* VAL */
+.vc { text-align: center; }
+.vc h3 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 18px; margin: 0 0 2px 0; color: #2A1A1A; }
+.vc .vs { font-size: 10px; color: #aaa; margin-bottom: 10px; }
+.vi { height: 100px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; background: #fff; border: 1px solid #eee; margin-bottom: 8px; }
+.vc p { font-size: 10px; color: #aaa; line-height: 1.5; margin: 0; }
+
+/* CRONO */
+.cg { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc { width: calc(25% - 6px); border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.05); font-size: 10px; }
+.mh { background: #B52B2B; padding: 5px 8px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 12px; letter-spacing: 2px; color: #fff; text-align: center; }
+.mc ul { list-style: none; padding: 6px 8px; margin: 0; }
+.mc li { padding: 1px 0 1px 9px; position: relative; color: #888; line-height: 1.35; }
+.mc li::before { content: ''; position: absolute; left: 0; top: 5px; width: 3px; height: 3px; border-radius: 50%; background: #F2C744; }
+.mc li strong { color: #B52B2B; font-weight: 600; }
+
+.tbar { padding: 8px 12px; border-radius: 5px; text-align: center; font-weight: 700; font-size: 10px; letter-spacing: 1px; margin-top: 8px; }
+.tbar.go { background: #fff8e1; color: #C9952B; border: 1px solid #F2C744; }
+.tbar.re { background: #fce4ec; color: #B52B2B; border: 1px solid #ef9a9a; }
+
+/* BUDGET */
+.bgt { width: 100%; border-collapse: collapse; font-size: 12px; }
+.bgt thead th { padding: 10px 14px; text-align: left; font-size: 9px; letter-spacing: 2px; color: #B52B2B; border-bottom: 2px solid #B52B2B; font-weight: 700; }
+.bgt td { padding: 10px 14px; border-bottom: 1px solid #f0ece0; color: #888; }
+.bgt td:last-child { text-align: right; font-weight: 700; color: #2A1A1A; }
+.bgt .trw td { background: #B52B2B; color: #fff !important; font-weight: 800; font-size: 14px; border: none; }
+
+/* NAV */
+.NV {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 56px; background: #2A1A1A;
+  display: flex; align-items: center; padding: 0 14px;
+  z-index: 999;
+}
+
+.NV button {
+  background: none; border: 1px solid #555; color: #fff;
+  width: 32px; height: 32px; border-radius: 5px;
+  cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.NV button:hover { background: #B52B2B; border-color: #B52B2B; }
+.NV button:disabled { opacity: 0.3; }
+
+.NV .pn {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  color: #F2C744; font-size: 15px; margin: 0 8px;
+  min-width: 46px; text-align: center;
+}
+
+.NV .pb { flex: 1; height: 3px; background: #444; margin: 0 12px; border-radius: 2px; overflow: hidden; }
+.NV .pf { height: 100%; background: linear-gradient(90deg, #B52B2B, #F2C744); transition: width 0.3s; }
+
+.NV .ds { display: flex; gap: 3px; }
+.NV .dt { width: 5px; height: 5px; border-radius: 3px; background: #555; border: none; cursor: pointer; padding: 0; }
+.NV .dt.on { width: 14px; background: #F2C744; }
+
+@media (max-width: 900px) {
+  .C { padding: 18px 12px 30px; }
+  .r2, .r3, .tc { flex-direction: column; }
+  .cg { gap: 6px; }
+  .mc { width: calc(50% - 3px); }
+  .stats { flex-direction: column; }
+  .H h1 { font-size: 38px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<!-- 1 -->
+<div class="H on" id="p1">
+  <span class="badge">EL MARKET COLOMBIA</span>
+  <h1>PLAN DE TRABAJO</h1>
+  <h1><span class="ylw">SELECCION, GESTION DOCUMENTAL</span></h1>
+  <h1>Y CULTURA 2026</h1>
+  <p class="sub">Estrategia integral para el fortalecimiento del talento humano, la eficiencia en procesos y la consolidacion de valores organizacionales.</p>
+</div>
+
+<!-- 2 -->
+<div class="H" id="p2">
+  <span class="badge">RETROSPECTIVA</span>
+  <h1>LO QUE <span class="ylw">FUE...</span></h1>
+  <p class="sub">Resultados, logros y aprendizajes del 2025</p>
+</div>
+
+<!-- 3 -->
+<div class="S" id="p3"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 03</div>
+  <div class="tit">RESULTADOS 2025</div>
+  <div class="dsc">Cumplimiento de objetivos estrategicos.</div>
+  <div class="crd"><div class="rc"><div class="rn">01</div><div><h4>Cobertura de Vacantes</h4><p>Tiempo promedio de <b>16 dias habiles</b> con <em>93,7% de cumplimiento</em>. Tiendas y Contabilidad.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn g">02</div><div><h4>Reduccion de Costos</h4><p>Gasto reducido a casi la mitad: <em>48% de ahorro</em> respecto al proyectado.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn t">03</div><div><h4>Vacantes Nuevas Tiendas</h4><p>Cobertura con <b>3 dias habiles</b> de anticipacion antes de apertura.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn o">04</div><div><h4>Experiencia al Cliente Interno</h4><p><b>Escucha, Empatia y Compromiso</b>. <em>379 colaboradores</em> participaron.</p></div></div></div>
+</div></div>
+
+<!-- 4 -->
+<div class="S" id="p4"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 04</div>
+  <div class="tit">AHORRO 2025</div>
+  <div class="dsc">Optimizacion de recursos.</div>
+  <div class="r2">
+    <div class="crd">
+      <div class="ctit">RECLUTAMIENTO Y SELECCION</div>
+      <div class="arow"><span>Presupuesto 2025</span><span>$22.500.000</span></div>
+      <div class="arow"><span>Ejecutado 2025</span><span>$11.620.000</span></div>
+      <div class="mega green"><div class="big">48,36%</div><div class="ml">AHORRO EN SELECCION</div></div>
+    </div>
+    <div class="crd">
+      <div class="ctit">POLIGRAFOS</div>
+      <div class="arow"><span>Costo 2023</span><span>$61.172.084</span></div>
+      <div class="arow"><span>Costo 2024</span><span>$45.583.010</span></div>
+      <div class="arow"><span>Costo 2025</span><span>$38.464.000</span></div>
+      <div class="mega red"><div class="big">8,42%</div><div class="ml">AHORRO EN POLIGRAFOS</div></div>
+    </div>
+  </div>
+  <div class="dv"></div>
+  <div class="stats">
+    <div class="sb"><div class="v">$65.2M</div><div class="l">Total Aprobado</div></div>
+    <div class="sb"><div class="v">$56.5M</div><div class="l">Total Ejecutado</div></div>
+    <div class="sb"><div class="v gr">$8.7M</div><div class="l">Ahorro Total</div></div>
+    <div class="sb"><div class="v gr">13%</div><div class="l">% de Ahorro</div></div>
+  </div>
+</div></div>
+
+<!-- 5 -->
+<div class="S" id="p5"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 05</div>
+  <div class="tit">INDICADORES SELECCION Y ROTACION</div>
+  <div class="dsc">Metricas 2025.</div>
+  <div class="stats" style="margin-top:0;margin-bottom:16px;">
+    <div class="sb"><div class="v">109</div><div class="l">Vacantes</div></div>
+    <div class="sb"><div class="v">15,4</div><div class="l">Dias Prom.</div></div>
+    <div class="sb"><div class="v">95</div><div class="l">Tiendas</div></div>
+    <div class="sb"><div class="v">14</div><div class="l">Admin.</div></div>
+    <div class="sb"><div class="v">86</div><div class="l">Reemplazos</div></div>
+    <div class="sb"><div class="v">23</div><div class="l">Ampliacion</div></div>
+  </div>
+  <div class="r2">
+    <div class="crd">
+      <div class="ctit">DIAS DE SELECCION POR MES</div>
+      <div class="bch">
+        <div class="bw"><div class="bi" style="height:64%"></div><div class="bt">E</div></div>
+        <div class="bw"><div class="bi a" style="height:48%"></div><div class="bt">F</div></div>
+        <div class="bw"><div class="bi" style="height:68%"></div><div class="bt">M</div></div>
+        <div class="bw"><div class="bi a" style="height:80%"></div><div class="bt">A</div></div>
+        <div class="bw"><div class="bi" style="height:52%"></div><div class="bt">M</div></div>
+        <div class="bw"><div class="bi a" style="height:52%"></div><div class="bt">J</div></div>
+        <div class="bw"><div class="bi" style="height:68%"></div><div class="bt">J</div></div>
+        <div class="bw"><div class="bi a" style="height:40%"></div><div class="bt">A</div></div>
+        <div class="bw"><div class="bi" style="height:44%"></div><div class="bt">S</div></div>
+        <div class="bw"><div class="bi a" style="height:68%"></div><div class="bt">O</div></div>
+        <div class="bw"><div class="bi" style="height:92%"></div><div class="bt">N</div></div>
+        <div class="bw"><div class="bi a" style="height:64%"></div><div class="bt">D</div></div>
+      </div>
+    </div>
+    <div class="crd">
+      <div class="ctit">META ROTACION</div>
+      <table class="tb">
+        <thead><tr><th></th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#C9952B;font-weight:700">Meta</td><td>5,0</td><td>4,0</td><td>3,5</td><td>3,5</td></tr>
+          <tr><td style="color:#198754;font-weight:700">Real</td><td>4,2</td><td>2,1</td><td>4,5</td><td>3,0</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <div class="sb" style="flex:1"><div class="v" style="font-size:22px">3,4</div><div class="l">Rotacion 2025</div></div>
+        <div class="sb" style="flex:1"><div class="v" style="font-size:22px;color:#ccc">4,0</div><div class="l">Rotacion 2024</div></div>
+      </div>
+      <div class="mega green" style="margin-top:8px;padding:8px"><div class="big" style="font-size:16px">De 4,0 a 3,4 - Mejora significativa</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 6 -->
+<div class="S" id="p6"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 06</div>
+  <div class="tit">VALORES 2025</div>
+  <div class="dsc">Presencia multinacional en cultura organizacional.</div>
+  <div class="r3">
+    <div class="crd vc"><div class="vi">&#127464;&#127476;</div><h3>COLOMBIA</h3><div class="vs">Valores en Accion</div><p>Actividades experienciales con participacion activa de colaboradores.</p></div>
+    <div class="crd vc"><div class="vi">&#127474;&#127485;</div><h3>MEXICO</h3><div class="vs">Sensibilizacion</div><p>Valores difundidos mediante materiales visuales.</p></div>
+    <div class="crd vc"><div class="vi">&#127466;&#127480;</div><h3>ESPANA</h3><div class="vs">Embajadores</div><p>Reconocimiento a quienes viven los valores corporativos.</p></div>
+  </div>
+</div></div>
+
+<!-- 7 -->
+<div class="H" id="p7">
+  <span class="badge">PROSPECTIVA</span>
+  <h1>LO QUE <span class="ylw">VIENE...</span></h1>
+  <p class="sub">Objetivos estrategicos y plan de accion 2026</p>
+</div>
+
+<!-- 8 -->
+<div class="S" id="p8"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 08</div>
+  <div class="tit">OBJETIVOS 2026</div>
+  <div class="dsc">Alineacion con objetivos corporativos.</div>
+  <div class="crd"><div class="rc"><div class="rn">01</div><div><h4>Crecimiento en Ventas</h4><p>Mantener rotacion en <b>3,4%</b>, estabilidad en tiendas.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn g">02</div><div><h4>Rentabilidad - EBITDA</h4><p>Optimizar costos de seleccion en <b>5%</b> durante 2026.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn t">03</div><div><h4>Nuevas Tiendas</h4><p>Cobertura del <b>95%</b>, personal <b>2 dias</b> antes de apertura.</p></div></div></div>
+  <div class="crd"><div class="rc"><div class="rn o">04</div><div><h4>Desarrollo del Talento</h4><p><b>80%</b> participacion: <span class="tg r">Trabajo en Equipo</span> <span class="tg tl">Liderazgo</span> <span class="tg or">Actitud de Servicio</span></p></div></div></div>
+</div></div>
+
+<!-- 9 -->
+<div class="H" id="p9">
+  <span class="badge">PROCESOS</span>
+  <h1>PROCESO INTEGRAL DE</h1>
+  <h1><span class="ylw">ACTUALIZACION</span></h1>
+</div>
+
+<!-- 10 -->
+<div class="S" id="p10"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 10</div>
+  <div class="tit">SELECCION Y CONTRATACION</div>
+  <div class="dsc">Fortalecimiento del reclutamiento.</div>
+  <div class="tc">
+    <div class="crd">
+      <div class="ctit">FORTALECIMIENTO DEL RECLUTAMIENTO</div>
+      <div class="gbox">Garantizar flujo constante de candidatos idoneos.</div>
+      <ul class="al">
+        <li><span class="ai">1</span><span>Alianzas con <b>LinkedIn, PeakU, Magneto 365</b>.</span></li>
+        <li><span class="ai">2</span><span>Cubrir <b>100%</b> cuota de aprendices.</span></li>
+        <li><span class="ai">3</span><span>Pruebas psicotecnicas con <b>70% de ajuste</b>.</span></li>
+        <li><span class="ai gn">&#9733;</span><span>Reduccion de costo via alianzas.</span></li>
+      </ul>
+    </div>
+    <div class="crd">
+      <div class="ctit">CONTRATACION Y DESVINCULACION</div>
+      <div class="gbox">Procesos contractuales agiles y sin reprocesos.</div>
+      <ul class="al">
+        <li><span class="ai tl">1</span><span>Estandarizar checklist de contratacion.</span></li>
+        <li><span class="ai tl">2</span><span>Validar documentacion antes del ingreso.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></div>
+
+<!-- 11 -->
+<div class="S" id="p11"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 11</div>
+  <div class="tit">EXPERIENCIA DEL CLIENTE INTERNO</div>
+  <div class="dsc">Formacion en competencias clave.</div>
+  <div class="r2">
+    <div class="crd">
+      <div class="eh3">INDUCCION CORPORATIVA <span class="mt go">NUEVOS INGRESOS</span></div>
+      <div class="ep">Formacion virtual obligatoria:</div>
+      <div style="margin:6px 0"><span class="tg r">Actitud de Servicio</span><span class="tg tl">Liderazgo</span><span class="tg or">Trabajo en Equipo</span></div>
+      <div class="elbl">Implementacion:</div>
+      <ul class="eul"><li>Contenidos en Classroom.</li><li>Seguimiento y finalizacion de modulos.</li></ul>
+    </div>
+    <div class="crd">
+      <div class="eh3">PROGRAMA 2026 <span class="mt tl">TODO EL PERSONAL</span></div>
+      <div class="ep">Formacion virtual + practica por competencia.</div>
+      <div class="elbl">Implementacion:</div>
+      <ul class="eul"><li>Contenidos por competencia.</li><li>Actividades practicas por rol.</li><li>Plataforma virtual con seguimiento.</li></ul>
+    </div>
+  </div>
+</div></div>
+
+<!-- 12 -->
+<div class="H" id="p12">
+  <span class="badge">CULTURA</span>
+  <h1>VALORES ORGANIZACIONALES</h1>
+  <h1><span class="ylw">Y NUESTRA GENTE</span></h1>
+</div>
+
+<!-- 13 -->
+<div class="S" id="p13"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 13</div>
+  <div class="tit">CRONOGRAMA 2026</div>
+  <div class="dsc">Planificacion mensual.</div>
+  <div class="cg">
+    <div class="mc"><div class="mh">ENERO</div><ul><li>Planeacion 2026.</li></ul></div>
+    <div class="mc"><div class="mh">FEBRERO</div><ul><li>Sagrilaft.</li><li>Perfiles de Cargo.</li></ul></div>
+    <div class="mc"><div class="mh">MARZO</div><ul><li>Alineacion Valores.</li><li>Exp. (<strong>Actitud Servicio</strong>).</li><li>(<strong>Excelencia</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">ABRIL</div><ul><li>Nuestra Gente.</li><li>Exp. (<strong>Actitud Servicio</strong>).</li><li>(<strong>Autonomos</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">MAYO</div><ul><li>Exp. (<strong>Actitud Servicio</strong>).</li><li>(<strong>Hacer Mas con Menos</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">JUNIO</div><ul><li>Alineacion Valores.</li><li>Exp. (<strong>Liderazgo</strong>).</li><li>(<strong>Capacidades</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">JULIO</div><ul><li>Nuestra Gente.</li><li>Exp. (<strong>Liderazgo</strong>).</li><li>(<strong>Meritocracia</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">AGOSTO</div><ul><li>Exp. (<strong>Liderazgo</strong>).</li><li>(<strong>Comunicacion</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">SEPT</div><ul><li>Alineacion Valores.</li><li>Exp. (<strong>Trabajo Equipo</strong>).</li><li>(<strong>Mente Abierta</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">OCTUBRE</div><ul><li>Nuestra Gente.</li><li>Exp. (<strong>Trabajo Equipo</strong>).</li><li>(<strong>La Gente</strong>).</li></ul></div>
+    <div class="mc"><div class="mh">NOV</div><ul><li>Exp. (<strong>Trabajo Equipo</strong>).</li><li>Cierre Valores.</li></ul></div>
+    <div class="mc"><div class="mh">DIC</div><ul><li>Alineacion Valores.</li><li>Cierre Exp. Cliente.</li></ul></div>
+  </div>
+  <div class="tbar go">SELECCION Y CONTRATACION - TRANSVERSAL TODO EL ANO</div>
+  <div class="tbar re">VALORES EN PAISES - TRANSVERSAL TODO EL ANO</div>
+</div></div>
+
+<!-- 14 -->
+<div class="S" id="p14"><div class="C">
+  <div class="bar"></div>
+  <div class="lab">SLIDE 14</div>
+  <div class="tit">PRESUPUESTO 2026</div>
+  <div class="dsc">Distribucion de la inversion.</div>
+  <div class="crd" style="padding:0;overflow:hidden">
+    <table class="bgt">
+      <thead><tr><th style="width:65%">ACTIVIDAD</th><th style="text-align:right">PROPUESTA 2026</th></tr></thead>
+      <tbody>
+        <tr><td>Actualizacion antecedentes</td><td style="text-align:right">$200.000</td></tr>
+        <tr><td>Pruebas psicotecnicas</td><td style="text-align:right">$10.000.000</td></tr>
+        <tr><td>Poligrafos candidatos</td><td style="text-align:right">$45.000.000</td></tr>
+        <tr><td>Plataformas reclutamiento</td><td style="text-align:right">$6.000.000</td></tr>
+        <tr><td>Experiencia Cliente Interno</td><td style="text-align:right">$1.500.000</td></tr>
+        <tr><td>Valores a la Practica</td><td style="text-align:right">$300.000</td></tr>
+        <tr class="trw"><td>TOTAL 2026</td><td style="text-align:right;font-size:15px">$63.000.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="stats">
+    <div class="sb"><div class="v go" style="font-size:22px">$63M</div><div class="l">Total</div></div>
+    <div class="sb"><div class="v gr" style="font-size:22px">71.4%</div><div class="l">Poligrafos</div></div>
+    <div class="sb"><div class="v" style="font-size:22px">15.9%</div><div class="l">Psicotecnicas</div></div>
+    <div class="sb"><div class="v" style="font-size:22px">9.5%</div><div class="l">Plataformas</div></div>
+  </div>
+</div></div>
+
+</div><!-- end app -->
+
+<!-- NAV -->
+<nav class="NV">
+  <button id="PB" onclick="G(X-1)">&#9664;</button>
+  <div class="pn" id="PN">01 / 14</div>
+  <button id="NB" onclick="G(X+1)">&#9654;</button>
+  <div class="pb"><div class="pf" id="PF"></div></div>
+  <div class="ds" id="DS"></div>
+</nav>
+
+<script>
+var X = 0;
+var T = 14;
+var ids = ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13','p14'];
+
+function G(n) {
+  if (n < 0 || n >= T) return;
+  var old = document.getElementById(ids[X]);
+  old.className = old.className.replace(' on', '').replace('on', '');
+  X = n;
+  var now = document.getElementById(ids[X]);
+  now.className = now.className + ' on';
+  if (now.scrollTop) now.scrollTop = 0;
+  var p = X + 1;
+  document.getElementById('PN').innerHTML = (p < 10 ? '0' + p : p) + ' / ' + T;
+  document.getElementById('PF').style.width = (p / T * 100) + '%';
+  document.getElementById('PB').disabled = X === 0;
+  document.getElementById('NB').disabled = X === T - 1;
+  var d = document.querySelectorAll('.dt');
+  for (var i = 0; i < d.length; i++) d[i].className = i === X ? 'dt on' : 'dt';
+}
+
+// dots
+var ds = document.getElementById('DS');
+for (var i = 0; i < T; i++) {
+  var b = document.createElement('button');
+  b.className = i === 0 ? 'dt on' : 'dt';
+  b.setAttribute('data-i', '' + i);
+  b.onclick = function() { G(parseInt(this.getAttribute('data-i'))); };
+  ds.appendChild(b);
+}
+
+document.onkeydown = function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); G(X + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); G(X - 1); }
+};
+
+var tx = 0;
+document.ontouchstart = function(e) { tx = e.touches[0].clientX; };
+document.ontouchend = function(e) {
+  var d = tx - e.changedTouches[0].clientX;
+  if (d > 50) G(X + 1);
+  if (d < -50) G(X - 1);
+};
+</script>
+
+</body>
+</html>
